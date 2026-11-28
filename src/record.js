@@ -7,7 +7,7 @@ import {$,AC,fmt,kb,msg} from './util.js';
 export let live=null,raw=null,rec=null,stream=null,chunks=[],tick=null,t0=0;
 export let srcInfo={src:'',type:'',kb:''},micInfo={};
 
-function drawLive(pk){const c=$('cv'),k=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==w*k){c.width=w*k;c.height=h*k}
+function drawLive(pk){const c=$('cv'),k=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;const W=Math.round(w*k),H=Math.round(h*k);if(c.width!==W||c.height!==H){c.width=W;c.height=H}  // height too: the trim view is taller, and its handles would stay
   const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);
   const cs=getComputedStyle(document.documentElement),ok=cs.getPropertyValue('--acc'),hot=cs.getPropertyValue('--rec');
   const n=pk.length,step=3,cols=Math.ceil(w/step)+1;
