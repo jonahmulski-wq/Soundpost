@@ -34,8 +34,9 @@ async function wcMake(cfg,cv,view,bar,dur,say){
     const A=out.data;for(let i=0;i<A.length;i+=sr){const n=Math.min(sr,A.length-i);
       const ad=new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:n,numberOfChannels:1,timestamp:Math.round(i*1e6/sr),data:A.slice(i,i+n)});ae.encode(ad);ad.close()}
     const flushA=ae.flush();
+    // A full picture (keyframe) only every 10 s: one every 2 s showed as a small tick in zoom and pan videos.
     for(let i=0;i<N;i++){if(err)throw err;const p=Math.min(1,i/30/dur);view(p);bar(p);
-      const f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/30),duration:Math.round(1e6/30)});ve.encode(f,{keyFrame:i%60===0});f.close();
+      const f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/30),duration:Math.round(1e6/30)});ve.encode(f,{keyFrame:i%300===0});f.close();
       while(ve.encodeQueueSize>4&&!err)await new Promise(r=>setTimeout(r,2));
       if(i%15===0){say('Making your video… '+Math.round(i/N*100)+'%. Keep this screen open.');await new Promise(r=>setTimeout(r,0))}}
     await ve.flush();await flushA;if(err)throw err}
