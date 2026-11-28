@@ -1,5 +1,5 @@
 /* Recording and loading: microphone recording with the live waveform, choosing a file, decoding into raw, and the "Replace existing recording?" box (askReplace). */
-import {setPrev,stopPlay} from './preview.js';
+import {setPrev,stopPlay,touch} from './preview.js';
 import {repReset} from './repeat/repeat.js';
 import {trimReset,updTrim} from './trim.js';
 import {$,AC,fmt,kb,msg} from './util.js';
@@ -20,6 +20,11 @@ async function load(ab){try{const b=await AC().decodeAudioData(ab);const n=b.len
   msg(cl>20?'Heads up: this recording distorted in a few places because it was too loud for the microphone. Holding the phone farther from the instrument helps. Select “Tame harsh notes” below to soften it, but not fully repair it.':'Trim the ends above, choose effects below, then tap Preview.')}
   catch(e){msg('That audio couldn’t be read ('+(e.message||e.name||'unknown error')+'). Try another file.')}}
 
+/* Back to the first-load look, so nothing from the replaced take stays on screen while recording. */
+function clearTake(){raw=null;repReset();$('trimbox').hidden=true;$('cv').classList.remove('trim');$('tm').textContent='0:00';
+  setPrev(true);$('share').disabled=true;$('dl').disabled=true;touch();
+  const p=$('player'),old=p.src;p.hidden=true;if(old){p.removeAttribute('src');p.load();URL.revokeObjectURL(old)}}
+
 async function startRec(){AC();
   if(!navigator.mediaDevices||!window.MediaRecorder){msg('Recording isn’t supported in this view. Use “choose an audio file” instead.');return}
   msg('Asking for microphone access…');
@@ -27,6 +32,7 @@ async function startRec(){AC();
   catch(e){msg('Microphone unavailable ('+(e.name||'error')+'). Allow mic access, or use “choose an audio file”.');return}
   try{const tr=stream.getAudioTracks()[0],st=tr.getSettings?tr.getSettings():{},oo=v=>v===undefined?'Unknown':v?'On':'Off';
     micInfo={agc:oo(st.autoGainControl),ns:oo(st.noiseSuppression),ec:oo(st.echoCancellation),mic:(tr.label||'').slice(0,60)}}catch(e){micInfo={}}
+  clearTake();
   try{const c=AC(),sn=c.createMediaStreamSource(stream),an=c.createAnalyser();an.fftSize=2048;sn.connect(an);
     const buf=new Float32Array(an.fftSize),pk=[];let acc=0,last=performance.now();live={sn};$('cv').classList.remove('trim');
     const loop=()=>{if(!live)return;an.getFloatTimeDomainData(buf);for(let i=0;i<buf.length;i++){const a=Math.abs(buf[i]);if(a>acc)acc=a}
