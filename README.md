@@ -38,12 +38,19 @@ npm run build   # build into dist/
 | `src/export/mp4-writer.js` | Small MP4 file writer |
 | `src/testlog.js` | Test log (test page only) |
 | `public/lib/lame.min.js` | MP3 encoder (lamejs 1.2.1), shipped with the app |
-| `public/sounds/` | Background sounds |
-| `tests/clips/` | Real recordings for the Repeat beat tests |
+| `public/sounds/` | Background sounds (add new ones here and in `src/catalog.js`) |
+| `tests/clips/` | Real recordings for the Repeat beat tests, with expected BPMs in its README (add new clips there) |
 | `docs/test-log-script.gs` | Google Apps Script for the test log |
 | `docs/known-issues.md` | Open and resolved bugs with diagnosis notes |
 
 The fonts (Fraunces, Figtree) and the MP3 encoder are bundled, so the app works offline and contacts no outside server (the test page also sends test-log rows).
+
+## Where to look in the code
+
+- Video: `src/export/video.js` (`wcMake`, `recMake`, `$('vmake').onclick`), `motion.js` (`motionPlan`, `moveAt`, `glMover`), `mp4-writer.js`
+- Repeat: `src/repeat/`
+- Settings snapshot for the test log: `snapAudio()` in `src/testlog.js`
+- Test version number: `TVER` in `src/util.js`
 
 ## Versions
 
