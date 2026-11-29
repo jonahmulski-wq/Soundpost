@@ -41,11 +41,12 @@ npm run build   # build into dist/
 | `public/sounds/` | Background sounds |
 | `tests/clips/` | Real recordings for the Repeat beat tests |
 | `docs/test-log-script.gs` | Google Apps Script for the test log |
+| `docs/known-issues.md` | Open and resolved bugs with diagnosis notes |
 
 The fonts (Fraunces, Figtree) and the MP3 encoder are bundled, so the app works offline and contacts no outside server (the test page also sends test-log rows).
 
 ## Versions
 
-Every push is kept by git. Test versions get a label (V7.7, V7.8, ...) when a feature is added; releases get a whole number (V8, V9, ...) and a GitHub Release with notes.
+Every push is kept by git. When a feature is added, the test version number (TVER in `src/util.js`) goes up and the commit message starts "Test V7.7: <what was added>"; test versions get no label. Releases get a whole number (V8, V9, ...), a label and a GitHub Release with notes.
 
 History before the code split (V1–V7) stays in the Google Drive Version History and the HTML archive (frozen, no longer updated). The `V7` label holds the last one-file version.
