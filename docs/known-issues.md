@@ -6,13 +6,6 @@ This repo is public: no personal names, emails or other personal details here.
 
 ## Open
 
-### Low cut did little against fan noise (Dec 6, 2026)
-Test page V7.6, two phone exports (fan on, Low Cut off vs on); diagnosis in progress.
-
-- Measured: with Low Cut on, energy below 50 Hz dropped about 11 dB, but that rumble was already about 20 dB below the flute, so the two clips sound nearly the same. Fan noise sat around 150-500 Hz, above the old fixed 70 Hz cutoff. The filter itself is a flat 4th-order Butterworth (nothing wrong with it); the mic had noise suppression off, as designed.
-- Fix pushed to the test page Dec 6: Low cut now has a Strength choice (Light 70 Hz, Medium 120 Hz default, Strong 200 Hz). Logged as "Low Cut Hz". Waiting for phone testing.
-- Real fix for fans and wind is a noise reducer (see Feature Guide, Future ideas).
-
 ### Old trim handles stay on screen during a re-recording
 Nov 28, 2026, test page V7.6, Samsung phone, screenshots; diagnosis in progress, no test ID.
 
@@ -49,6 +42,9 @@ So far the iPhone tester's video tests. The hidden mute and menu buttons on the 
 Still to be confirmed after the no-sound fix.
 
 ## Resolved
+
+### Low cut did not help with fan noise (Dec 6, 2026) - closed, feature removed
+Two phone tests (fan on, Low Cut off vs on, then Light 70 / Medium 120 / Strong 200 Hz). The filter worked (Strong cut below 70 Hz by about 40 dB), but fan noise sits at 150-500 Hz, in the flute's range, so no cutoff removes it without thinning the music. Low cut removed from the test page Dec 6. A noise reducer that learns the fan from a quiet stretch sounded good in a container experiment; saved as an idea in the Feature Guide (Noise reduction), not built.
 
 ### RESOLVED on test page (Nov 28): slight tick or pause in zoom and pan videos
 - Cause of most of it: the app forced a keyframe every 2 s (since V7.2), and picture detail jumped there (SP-8RBF, SHH5, 6H7P, WJQ2, DFTE, F67B, PJE9). Changed to every 10 s (commit 24f2880, quality unchanged).
