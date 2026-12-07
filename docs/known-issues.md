@@ -6,6 +6,13 @@ This repo is public: no personal names, emails or other personal details here.
 
 ## Open
 
+### Low cut did little against fan noise (Dec 6, 2026)
+Test page V7.6, two phone exports (fan on, Low Cut off vs on); diagnosis in progress.
+
+- Measured: with Low Cut on, energy below 50 Hz dropped about 11 dB, but that rumble was already about 20 dB below the flute, so the two clips sound nearly the same. Fan noise sat around 150-500 Hz, above the old fixed 70 Hz cutoff. The filter itself is a flat 4th-order Butterworth (nothing wrong with it); the mic had noise suppression off, as designed.
+- Fix pushed to the test page Dec 6: Low cut now has a Strength choice (Light 70 Hz, Medium 120 Hz default, Strong 200 Hz). Logged as "Low Cut Hz". Waiting for phone testing.
+- Real fix for fans and wind is a noise reducer (see Feature Guide, Future ideas).
+
 ### Old trim handles stay on screen during a re-recording
 Nov 28, 2026, test page V7.6, Samsung phone, screenshots; diagnosis in progress, no test ID.
 

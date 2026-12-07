@@ -18,7 +18,7 @@ async function devInfo(){const n=navigator,ua=n.userAgent;let phone='',browser='
 export function snapAudio(st){const ts=+$('ts').value,te=+$('te').value,du=raw.data.length/raw.sr,ch=id=>$(id).checked,v=id=>+$(id).value,tx=id=>$(id).selectedOptions[0].text;
   return{'Sound Source':srcInfo.src,'Mic Auto Gain':srcInfo.agc||'','Mic Noise Suppression':srcInfo.ns||'','Mic Echo Cancel':srcInfo.ec||'','Mic Name':srcInfo.mic||'','Source File Type':srcInfo.type,'Source File KB':srcInfo.kb,'Raw Length s':r2(du),'Kept Length s':r2(du*(te-ts)/1000),'Trimmed':yn(ts>0||te<1000),
     'Clipping':yn(raw.clip>20),'Clip Count':raw.clip,'Loudness Before dB':st.before,'Loudness After dB':st.after,'Peak dB':st.peak,
-    'Low Cut':yn(ch('lc')),'Tame Amount':ch('comp')?v('camt'):'Off','Volume dB':ch('volon')?v('vol'):'Off',
+    'Low Cut':yn(ch('lc')),'Low Cut Hz':ch('lc')?v('lcf'):'','Tame Amount':ch('comp')?v('camt'):'Off','Volume dB':ch('volon')?v('vol'):'Off',
     'Echo':yn(ch('echo')),'Echo Delay':ch('echo')?v('edelay'):'','Echo Repeats':ch('echo')?v('efb'):'','Echo Amount':ch('echo')?v('emix'):'',
     'Reverb':yn(ch('rev')),'Reverb Type':ch('rev')?tx('room'):'','Reverb Amount':ch('rev')?v('revmix'):'',
     'Repeat':yn(ch('rep')),'Repeat Times':ch('rep')?v('reps'):'','Repeat Crossfade ms':ch('rep')?XF*1000:'',...repLog(),'Octave':yn(ch('octon')),'Octave Dir':ch('octon')?($('oct').value==='up'?'Higher':'Lower'):'','Octave Amount':ch('octon')?v('octmix'):'',
