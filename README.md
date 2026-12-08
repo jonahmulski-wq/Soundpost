@@ -23,7 +23,7 @@ npm run build   # build into dist/
 | `src/styles.css` | Look of the page |
 | `src/main.js` | Starts the app and wires the shared controls |
 | `src/util.js` | Small shared helpers, test-page flag and test version (TVER) |
-| `src/features.js` | Which features are free / paid, the plan (Free/Paid switch on the test page; live is always Paid for now), `canUse()`, recording limits |
+| `src/features.js` | The Free vs Paid rules table, the plan (Free/Paid switch on the test page; live is always Paid for now), `canUse()`, recording limits |
 | `src/plan.js` | Locks on paid choices, the upgrade box, the test page's Plan switch, numbered sound list |
 | `src/catalog.js` | Every sound and picture with its tier, file and number (list order), and each picture's focus point |
 | `src/record.js` | Recording, choosing a file, the "Replace existing recording?" box |

@@ -1,5 +1,5 @@
 /* Media catalog: every sound, picture and pack the app offers, with its tier and where to get it.
-   tier: 'free', 'subscriber' or 'pack:<name>'. Files are fetched from ASSET_BASE + file (they ship inside the app: public/sounds/, public/pictures/).
+   tier: 'free', 'subscriber' or 'pack:<name>'; the app locks paid sounds and pictures by it (rules: features.js). Files are fetched from ASSET_BASE + file (they ship inside the app: public/sounds/, public/pictures/).
    The list order sets the numbers people see (1., 2., ...), so add new items at the end. A media server later must allow CORS.
    Pictures: fx, fy = the focus point (0–1 across and down) kept when the video shape crops the photo. */
 export const ASSET_BASE='';

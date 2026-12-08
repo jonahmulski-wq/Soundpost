@@ -43,6 +43,9 @@ Still to be confirmed after the no-sound fix.
 
 ## Resolved
 
+### RESOLVED on test page (Dec 8, 2026): own photo stayed selected after switching Plan to Free
+Found in a code review and container test (old build): an uploaded photo stayed in use after switching the test page from Paid to Free. Cause: the plan switch only reset drop-downs. Fix: it now goes back to the first free picture. Test page only (live has no switch).
+
 ### Low cut did not help with fan noise (Dec 6, 2026) - closed, feature removed
 Two phone tests (fan on, Low Cut off vs on, then Light 70 / Medium 120 / Strong 200 Hz). The filter worked (Strong cut below 70 Hz by about 40 dB), but fan noise sits at 150-500 Hz, in the flute's range, so no cutoff removes it without thinning the music. Low cut removed from the test page Dec 6. A noise reducer that learns the fan from a quiet stretch sounded good in a container experiment; saved as an idea in the Feature Guide (Noise reduction), not built.
 
