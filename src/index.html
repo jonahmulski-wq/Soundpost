@@ -48,12 +48,12 @@
     <div class="body"><div><div class="ctl"><span>Space</span><select id="room"><option value="0.8">Small room</option><option value="2" selected>Hall</option><option value="4">Cathedral</option></select>
     <span>Amount</span><input type="range" id="revmix" min="0" max="100" value="50"></div></div></div></div>
   <div class="fxr acc"><label class="t"><input type="checkbox" id="rep"> Repeat the clip</label>
-    <div class="body"><div><div class="ctl"><span>Times</span><select id="reps"><option>2</option><option>3</option><option>4</option></select></div>
+    <div class="body"><div><div class="ctl"><span>Repeats</span><select id="reps"><option value="1">0</option><option value="2" selected>1</option><option value="3">2</option><option value="4">3</option></select></div>
     <label class="ctl sub"><input type="checkbox" id="repbeat"> <span>Repeat in time – “<span class="bl"></span>” shows the beat</span></label>
     <label class="ctl sub"><input type="checkbox" id="repkeep"> Keep my exact trim</label>
     <div class="ctl sub note" id="repmsg" hidden></div></div></div></div>
   <div class="fxr acc"><label class="t"><input type="checkbox" id="octon"> Octave layer</label>
-    <div class="body"><div><div class="ctl"><span>Layer</span><select id="oct"><option value="down">One octave lower</option><option value="up">One octave higher</option></select>
+    <div class="body"><div><div class="ctl"><span>Layer</span><select id="oct"><option value="up" selected>One octave higher</option><option value="down">One octave lower</option></select>
     <span>Amount</span><input type="range" id="octmix" min="10" max="100" value="55"></div></div></div></div>
   <div class="fxr acc"><label class="t"><input type="checkbox" id="wat"> Background sounds</label>
     <div class="body"><div><div class="ctl"><select id="wsel" style="grid-column:1/-1"></select>
@@ -95,7 +95,7 @@
   <button class="btn" id="tcopy" type="button" disabled>Copy test info</button>
 </div>
 </main>
-<div class="rpl" id="upg" hidden role="dialog" aria-modal="true"><div><p id="upgT"></p><p class="upgs">The paid version adds longer recordings, more sounds, reverb styles, zoom and pan options, and your own photos.</p><button class="btn" id="upgN" type="button">Not now</button><button class="btn main" id="upgY" type="button">Upgrade</button></div></div>
+<div class="rpl" id="upg" hidden role="dialog" aria-modal="true"><div><p id="upgT"></p><p class="upgs">The paid version adds longer recordings, repeats, more sounds, reverb styles, octave lower, zoom and pan options, and your own photos.</p><button class="btn" id="upgN" type="button">Not now</button><button class="btn main" id="upgY" type="button">Upgrade</button></div></div>
 <div class="rpl" id="rpl" hidden role="dialog" aria-modal="true"><div><p>Replace existing recording?</p><button class="btn" id="rplN" type="button">Cancel</button><button class="btn main" id="rplY" type="button">Replace</button><label class="rplk"><input type="checkbox" id="rplK"> Don’t ask again until I close the app</label></div></div>
 </body>
 </html>

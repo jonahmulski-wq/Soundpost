@@ -1,5 +1,5 @@
 /* Free vs Paid on screen: the lock marks on paid choices, the upgrade box, and the test page's Free / Paid switch.
-   Which things are paid is set in features.js (FEATURES, FREE_ROOM, FREE_MOTION) and in the catalog (each item's tier). */
+   Which things are paid: FEATURES in features.js, the `locked` list below (which options stay free), and each catalog item's tier. */
 import {mediaOf} from './catalog.js';
 import {FREE_REC_S,canUse,plan,setPlan} from './features.js';
 import {$,TEST,msg} from './util.js';
@@ -11,8 +11,10 @@ const locked={
   wsel:v=>!canUse(sounds.find(m=>m.id===v)),
   room:v=>!canUse('reverbStyles')&&!['2'].includes(v),
   vmotion:v=>!canUse('allMotion')&&!['zin','still'].includes(v),
+  reps:v=>!canUse('repeats')&&v!=='1',
+  oct:v=>!canUse('octaveDown')&&v==='down',
 };
-const WHAT={wsel:'More background sounds',room:'More reverb styles',vmotion:'All zoom and pan options'};
+const WHAT={wsel:'More background sounds',room:'More reverb styles',vmotion:'All zoom and pan options',reps:'Repeating the clip',oct:'One octave lower'};
 
 /* Upgrade box (placeholder until payments exist) */
 export function upsell(what){$('upgT').textContent=what+' is part of the paid version.';$('upg').hidden=false;$('upgN').focus()}

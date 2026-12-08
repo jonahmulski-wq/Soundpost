@@ -20,12 +20,14 @@ async function bgData(k,N,sr){
   const T=N/sr,fi=Math.min(.06,T/4),fo=Math.min(1,T*.4),oc=new OfflineAudioContext(1,N,sr),s=oc.createBufferSource(),g=oc.createGain();
   s.buffer=bgBuf[k];s.loop=true;g.gain.setValueAtTime(0,0);g.gain.linearRampToValueAtTime(1,fi);g.gain.setValueAtTime(1,Math.max(fi,T-fo));g.gain.linearRampToValueAtTime(0,T);
   s.connect(g);g.connect(oc.destination);s.start();return(await oc.startRendering()).getChannelData(0)}
-export async function render(){const n=raw.data.length,s0=Math.floor(n*$('ts').value/1000),rp=$('rep').checked?repPlan():{fix:'',ext:0,fade:0,gap:0};
+/* Repeat is on and set to at least 1 repeat (0 repeats = play once, the free choice) */
+export const repOn=()=>$('rep').checked&&+$('reps').value>1;
+export async function render(){const n=raw.data.length,s0=Math.floor(n*$('ts').value/1000),rp=repOn()?repPlan():{fix:'',ext:0,fade:0,gap:0};
   let d=raw.data.slice(s0,Math.min(n,Math.floor(n*$('te').value/1000)+Math.round(rp.ext*raw.sr))),off=s0;const sr=raw.sr;let s0s=0;for(let i=0;i<d.length;i++)s0s+=d[i]*d[i];const before=dB(Math.sqrt(s0s/Math.max(1,d.length)));
   if($('octon').checked){const sh=pitch(d,$('oct').value==='up'?2:.5,sr),m=+$('octmix').value/100,y=new Float32Array(d.length);
     for(let i=0;i<d.length;i++)y[i]=d[i]*(1-.35*m)+sh[i]*m;d=y}
   RP.plan=null;
-  if($('rep').checked){const n=+$('reps').value,X=Math.min(Math.floor(sr*XF),Math.floor(d.length/4)),G=Math.round(rp.gap*sr),L=G?d.length+G:d.length-X,c=d.slice(),y=new Float32Array(L*(n-1)+c.length);
+  if(repOn()){const n=+$('reps').value,X=Math.min(Math.floor(sr*XF),Math.floor(d.length/4)),G=Math.round(rp.gap*sr),L=G?d.length+G:d.length-X,c=d.slice(),y=new Float32Array(L*(n-1)+c.length);
     for(let i=0;i<X;i++){const g=Math.sin(Math.PI/2*i/X);c[i]*=g;c[c.length-1-i]*=g}
     const F=Math.min(Math.round(rp.fade*sr),Math.floor(c.length/3));for(let i=0;i<F;i++)c[c.length-1-i]*=.5-.5*Math.cos(Math.PI*i/F);  // gentle fade-out (breathing room c)
     for(let k=0;k<n;k++)for(let i=0;i<c.length;i++)y[k*L+i]+=c[i];d=y;RP.plan={P:L/sr,len:c.length/sr,...rp}}

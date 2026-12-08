@@ -14,8 +14,9 @@ export const FEATURES={
   ownPhoto:'subscriber',longRec:'subscriber',
   reverbStyles:'subscriber',  // free keeps Hall only
   allMotion:'subscriber',     // free keeps Still and Zoom in
+  repeats:'subscriber',       // free: Repeat the clip shows 0 repeats (plays once)
+  octaveDown:'subscriber',    // free keeps One octave higher
 };
-export const FREE_ROOM=['2'],FREE_MOTION=['zin','still'];  // option values that stay free in those lists
 
 let ls=null;try{ls=localStorage}catch(e){}
 export let plan=TEST?((ls&&ls.getItem('sp-plan'))||'free'):'paid';
