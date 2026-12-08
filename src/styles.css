@@ -52,7 +52,10 @@ audio::-webkit-media-controls-mute-button,audio::-webkit-media-controls-volume-s
 .pics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 0 30px}
 .pics button{padding:0;border:2px solid var(--line);border-radius:10px;background:none;cursor:pointer;overflow:hidden;line-height:0}
 .pics button.sel{border-color:var(--acc);outline:2px solid var(--acc)}
-.pics canvas{width:100%;height:auto;aspect-ratio:1;display:block}
+.pics button{position:relative}.pics img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.pnum{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:1;padding:3px 6px;border-radius:6px}
+.reclim{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}.reclim:empty{display:none}
+.rpl p.upgs{font-size:14px;color:var(--mute)}
 .vbtns{display:flex;gap:10px;flex-wrap:wrap}
 .flat .ctl,.flat .pics{margin-left:0}
 .row.top{justify-content:space-between;flex-wrap:nowrap}

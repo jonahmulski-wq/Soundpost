@@ -2,7 +2,7 @@
 import {media} from '../catalog.js';
 import {RAMP,glMover,motionPlan,moveAt} from './motion.js';
 import {mp4} from './mp4-writer.js';
-import {paint,pic,vname} from '../pictures.js';
+import {paint,pic,picReady,vname} from '../pictures.js';
 import {out,prep,stopPlay} from '../preview.js';
 import {logIt,snapAudio} from '../testlog.js';
 import {$,AC,TEST,newId,r1,save,vm} from '../util.js';
@@ -81,17 +81,17 @@ $('vmake').onclick=async()=>{
   if(!window.VideoEncoder&&!recOK){vm('This browser can’t make video here.');return}
   stopPlay();$('vmake').disabled=true;$('vshare').disabled=true;$('vdl').disabled=true;vblob=null;vinfo=null;
   const vid=newId(),tx=id=>$(id).selectedOptions[0].text;
-  const vset={...snapAudio(out.st),'Picture':pic.img?'Uploaded photo':media(pic.kind).name,'Photo Pixels':pic.img?pic.px:'','Photo KB':pic.img?pic.kb:'','Shape':tx('vshape'),'Motion':tx('vmotion'),'Motion Speed':'Auto','Motion Ramp %':RAMP*100};
+  const vset={...snapAudio(out.st),'Picture':pic.kind==='own'?'Uploaded photo':pic.num+'. '+media(pic.kind).name,'Photo Pixels':pic.kind==='own'?pic.px:'','Photo KB':pic.kind==='own'?pic.kb:'','Shape':tx('vshape'),'Motion':tx('vmotion'),'Motion Speed':'Auto','Motion Ramp %':RAMP*100};
   $('vmsg').hidden=false;$('vmsg').scrollIntoView({behavior:'smooth',block:'center'});
   let mv=null;
   try{const tall=$('vshape').value==='tall',W=tall?540:720,H=tall?960:720,cv=document.createElement('canvas'),bg=document.createElement('canvas');
     const mo=$('vmotion').value,dur=out.data.length/out.sr,m=motionPlan(mo,dur,W,H),Z=m.z,BW=Math.round(W*m.bw*m.s),BH=Math.round(H*m.bh*m.s);
-    cv.width=W;cv.height=H;bg.width=BW;bg.height=BH;const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';paint(bg.getContext('2d'),BW,BH);
+    await picReady();cv.width=W;cv.height=H;bg.width=BW;bg.height=BH;const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';paint(bg.getContext('2d'),BW,BH);
     try{mv=glMover(bg,W,H,m.bw,m.bh)}catch(e){mv=null}
     const view=p=>{const e=moveAt(p);let z=1,fx=.5,fy=.5;
       if(mo==='zin')z=1+(Z-1)*e;else if(mo==='zout')z=Z-(Z-1)*e;else if(mo!=='still'){z=Z;if(mo==='pr')fx=e;else if(mo==='pl')fx=1-e;else if(mo==='pd')fy=e;else fy=1-e}
       if(mv){mv.draw(z,fx,fy);g.drawImage(mv.canvas,0,0)}else{const dw=W*z*m.bw,dh=H*z*m.bh;g.drawImage(bg,-(dw-W)*fx,-(dh-H)*fy,dw,dh)}
-      if(TEST){g.save();g.font='600 '+Math.round(W/40)+'px system-ui,sans-serif';g.textAlign='right';g.textBaseline='top';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.45)';g.fillStyle='rgba(255,255,255,.8)';g.strokeText(vid,W-12,12);g.fillText(vid,W-12,12);g.restore()}};
+      if(TEST){g.save();g.font='600 '+Math.round(W/40)+'px system-ui,sans-serif';g.textAlign='right';g.textBaseline='top';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.45)';g.fillStyle='rgba(255,255,255,.8)';g.strokeText(vid,W-12,12);g.fillText(vid,W-12,12);if(pic.num){g.textAlign='left';g.textBaseline='bottom';g.strokeText('#'+pic.num,12,H-14);g.fillText('#'+pic.num,12,H-14)}g.restore()}};  // test page: video ID top right, picture number bottom left
     const bar=p=>{g.fillStyle='rgba(255,255,255,.85)';g.fillRect(0,H-8,W*p,8)};
     let res=null,why='';
     try{const cfg=await wcPick(W,H,out.sr);if(cfg.why)why=cfg.why;else res=await wcMake(cfg,cv,view,bar,dur,vm)}

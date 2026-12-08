@@ -10,13 +10,12 @@ import './repeat/repeat.js';
 import './preview.js';
 import './pictures.js';
 import './export/video.js';
-import {mediaOf} from './catalog.js';
+import './plan.js';
 import {touch} from './preview.js';
 import {live,raw} from './record.js';
 import {draw,drawTrim} from './trim.js';
 import {$,msg} from './util.js';
 
-$('wsel').replaceChildren(...mediaOf('sound').map(m=>new Option(m.name,m.id)));  // Background sounds list comes from the catalog
 $('vol').addEventListener('input',()=>{const v=+$('vol').value;$('vollab').textContent='Volume: '+(v>0?'+':'')+v+' dB'});
 document.querySelectorAll('.fx input,.fx select').forEach(el=>el.addEventListener('input',touch));
 document.querySelectorAll('.fxr.acc').forEach(r=>{const c=r.querySelector('input[type=checkbox]'),f=()=>r.classList.toggle('open',c.checked);c.addEventListener('change',f);f()});

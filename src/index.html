@@ -12,6 +12,7 @@
 <h1>Soundpost</h1>
 <p class="sub">Record a sound bite, add effects, share your Soundpost.</p>
 <div class="msg" id="tbar" hidden style="margin:0 0 14px"><b>Test page <span id="tver"></span>.</b> Each Share or Download sends its details (phone, settings, no sound or picture) to the Soundpost test log.
+  <div class="ctl" id="planbox" hidden style="margin-top:8px"><span>Plan</span><select id="plansel"><option value="free">Free</option><option value="paid">Paid</option></select></div>
   <div class="ctl" style="margin-top:8px"><span>Your name</span><input type="text" id="tname" placeholder="Tester name" style="flex:1;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px"></div></div>
 
 <div class="wave"><canvas id="cv"></canvas></div>
@@ -27,7 +28,7 @@
   <div class="grp"><button class="btn main" id="prev2" disabled>Preview</button>
   <button class="btn" id="stop2" disabled>Stop</button></div>
 </div>
-<div class="file" style="text-align:left"><label>or choose an audio file: <input type="file" id="file" accept="audio/*"></label></div>
+<div class="file" style="text-align:left"><span id="reclim" class="reclim"></span><label>or choose an audio file: <input type="file" id="file" accept="audio/*"></label></div>
 
 <div class="sec">Clean up the sound</div>
 <div class="fx">
@@ -75,7 +76,7 @@
   <div>
     <div class="step">1. Choose A Photo Or Upload Your Own</div>
     <div class="pics" id="pics"></div>
-    <div class="ctl" style="display:block"><label>Upload Photo: <input type="file" id="pimg" accept="image/*"></label></div>
+    <div class="ctl" style="display:block"><label>Upload Photo<span id="pimglk"></span>: <input type="file" id="pimg" accept="image/*"></label></div>
     <div class="step">2. Adjust Video Settings</div>
     <div class="ctl"><span>Shape</span><select id="vshape"><option value="sq">Square</option><option value="tall">Tall (Stories, Reels)</option></select></div>
     <div class="ctl"><span>Motion</span><select id="vmotion"><option value="zin" selected>Zoom in</option><option value="zout">Zoom out</option><option value="pl">Pan left</option><option value="pr">Pan right</option><option value="pu">Pan up</option><option value="pd">Pan down</option><option value="still">Still</option></select></div>
@@ -94,6 +95,7 @@
   <button class="btn" id="tcopy" type="button" disabled>Copy test info</button>
 </div>
 </main>
+<div class="rpl" id="upg" hidden role="dialog" aria-modal="true"><div><p id="upgT"></p><p class="upgs">The paid version adds longer recordings, more sounds, reverb styles, zoom and pan options, and your own photos.</p><button class="btn" id="upgN" type="button">Not now</button><button class="btn main" id="upgY" type="button">Upgrade</button></div></div>
 <div class="rpl" id="rpl" hidden role="dialog" aria-modal="true"><div><p>Replace existing recording?</p><button class="btn" id="rplN" type="button">Cancel</button><button class="btn main" id="rplY" type="button">Replace</button><label class="rplk"><input type="checkbox" id="rplK"> Don’t ask again until I close the app</label></div></div>
 </body>
 </html>

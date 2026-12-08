@@ -2,6 +2,7 @@
 import {bgStatus} from './effects.js';
 import {raw,srcInfo} from './record.js';
 import {XF,repLog} from './repeat/repeat.js';
+import {plan} from './features.js';
 import {$,TEST,TVER,kb,r2,yn} from './util.js';
 
 
@@ -26,7 +27,7 @@ export function snapAudio(st){const ts=+$('ts').value,te=+$('te').value,du=raw.d
 function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0'),o=-d.getTimezoneOffset()/60;
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' (UTC'+(o>=0?'+':'')+o+')'}
 export function logIt(action,type,info,b){if(!TEST||!info)return;
-  const row={'ID':info.ID,'Date/Time':stamp(),'Test Version':TVER,'Action':action,'Type':type,'Tester':$('tname').value.trim(),...dev,...info,'Output KB':b?kb(b.size):''};
+  const row={'ID':info.ID,'Date/Time':stamp(),'Test Version':TVER,'Plan':plan==='paid'?'Paid':'Free','Action':action,'Type':type,'Tester':$('tname').value.trim(),...dev,...info,'Output KB':b?kb(b.size):''};
   $('tinfo2').textContent=Object.entries(row).filter(([k,v])=>v!==''&&v!==undefined).map(([k,v])=>k+': '+v).join('\n');$('tcopy').disabled=false;
   if(!LOG_URL){$('tstat').textContent=info.ID+': the test log isn’t connected yet, so this was not sent. Use Copy test info.';return}
   try{fetch(LOG_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({_key:LOG_KEY,...row})})

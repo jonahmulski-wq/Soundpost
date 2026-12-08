@@ -23,15 +23,16 @@ npm run build   # build into dist/
 | `src/styles.css` | Look of the page |
 | `src/main.js` | Starts the app and wires the shared controls |
 | `src/util.js` | Small shared helpers, test-page flag and test version (TVER) |
-| `src/features.js` | Which features are free / subscriber / pack, and `canUse()` (today: always yes) |
-| `src/catalog.js` | Every sound and picture with its tier and file (`ASSET_BASE`, `MEDIA`) |
+| `src/features.js` | Which features are free / paid, the plan (Free/Paid switch on the test page; live is always Paid for now), `canUse()`, recording limits |
+| `src/plan.js` | Locks on paid choices, the upgrade box, the test page's Plan switch, numbered sound list |
+| `src/catalog.js` | Every sound and picture with its tier, file and number (list order), and each picture's focus point |
 | `src/record.js` | Recording, choosing a file, the "Replace existing recording?" box |
 | `src/trim.js` | Waveform, trim handles, magnifier, beat lines, "hear the cut" |
 | `src/effects.js` | All effects; `render()` makes the finished sound |
 | `src/preview.js` | Preview player, Share and Download MP3 |
 | `src/repeat/repeat.js` | Smarter Repeat (in time, breathing room, keep my trim) |
 | `src/repeat/beat.js` | Beat finding for Repeat |
-| `src/pictures.js` | Built-in pictures and photo upload |
+| `src/pictures.js` | Built-in photos (crop by focus point), picture picker, photo upload |
 | `src/export/mp3.js` | MP3 (and WAV) files |
 | `src/export/motion.js` | Video zoom and pan |
 | `src/export/video.js` | Make, Share and Download Video |
@@ -39,6 +40,7 @@ npm run build   # build into dist/
 | `src/testlog.js` | Test log (test page only) |
 | `public/lib/lame.min.js` | MP3 encoder (lamejs 1.2.1), shipped with the app |
 | `public/sounds/` | Background sounds (add new ones here and in `src/catalog.js`) |
+| `public/pictures/` | Built-in photos p1–p8 (about 1920 px; replace a file to swap a picture) |
 | `tests/clips/` | Real recordings for the Repeat beat tests, with expected BPMs in its README (add new clips there) |
 | `docs/test-log-script.gs` | Google Apps Script for the test log |
 | `docs/known-issues.md` | Open and resolved bugs with diagnosis notes |
