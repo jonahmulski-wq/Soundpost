@@ -5,7 +5,7 @@ import {FEATURES,FREE_REC_S,canUse,plan,setPlan} from './features.js';
 import {pic} from './pictures.js';
 import {$,TEST,msg} from './util.js';
 
-const LOCK=' 🔒';
+const LOCK='🔒 ';  // always goes on the left of the text or number
 const sounds=mediaOf('sound'),pictures=mediaOf('picture');
 const rules=Object.entries(FEATURES);
 
@@ -32,8 +32,8 @@ const fire=(el,...types)=>types.forEach(t=>el.dispatchEvent(new Event(t,{bubbles
 function labelOf(el){
   if(el.tagName==='BUTTON')return el;
   const mark=document.createElement('span');
-  if(el.type==='file'){el.before(mark);const t=mark.previousSibling;if(t&&t.nodeType===3)t.textContent=t.textContent.replace(/:\s*$/,'');mark.after(': ')}
-  else el.closest('label').append(mark);
+  if(el.type==='file'){const l=el.closest('label'),t=l.firstChild;if(t&&t.nodeType===3)t.textContent=t.textContent.replace(/:\s*$/,'');l.prepend(mark)}
+  else el.after(mark);  // right after the switch, so the lock sits before its text
   return mark}
 if($('pimglk'))$('pimglk').remove();
 controls.forEach(c=>{c.label=labelOf(c.el)});
@@ -43,14 +43,14 @@ const picButtons=[...$('pics').children];
 const picLocked=p=>!canUse(p)||(p.tier!=='free'&&!canUse('morePictures'));
 
 function marks(){
-  Object.entries(lists).forEach(([id,l])=>{const s=$(id);[...s.options].forEach(o=>{o.dataset.n??=o.text;o.text=o.dataset.n+(l.locked(o.value)?LOCK:'')});
+  Object.entries(lists).forEach(([id,l])=>{const s=$(id);[...s.options].forEach(o=>{o.dataset.n??=o.text;o.text=(l.locked(o.value)?LOCK:'')+o.dataset.n});
     if(l.locked(s.value)){const free=[...s.options].find(o=>!l.locked(o.value));if(free){s.value=free.value;fire(s,'input','change')}}  // switched to Free: go back to a free choice
     s.dataset.ok=s.value});
   controls.forEach(c=>{const off=!canUse(c.key);
-    if(c.label===c.el){c.el.dataset.n??=c.el.textContent;if(off)c.el.textContent=c.el.dataset.n+LOCK;else if(c.el.textContent.endsWith(LOCK))c.el.textContent=c.el.dataset.n}
-    else c.label.textContent=off?LOCK:'';
+    if(c.label===c.el){c.el.dataset.n??=c.el.textContent;if(off)c.el.textContent=LOCK+c.el.dataset.n;else if(c.el.textContent.startsWith(LOCK))c.el.textContent=c.el.dataset.n}
+    else c.label.textContent=off?(c.el.type==='file'?LOCK:' 🔒'):'';
     if(off&&c.el.type==='checkbox'&&c.el.checked){c.el.checked=false;fire(c.el,'input','change')}});
-  picButtons.forEach((b,i)=>{b.querySelector('.pnum').textContent=(i+1)+(picLocked(pictures[i])?LOCK:'')});
+  picButtons.forEach((b,i)=>{b.querySelector('.pnum').textContent=(picLocked(pictures[i])?LOCK:'')+(i+1)});
   const now=pictures.findIndex(p=>p.id===pic.kind);
   if(pic.kind==='own'?!canUse('ownPhoto'):picLocked(pictures[now])){const i=pictures.findIndex(p=>!picLocked(p));if(i>=0){$('pimg').value='';picButtons[i].click()}}
   $('reclim').textContent=canUse('longRec')?'':'Free version: recordings up to '+FREE_REC_S+' seconds.';
