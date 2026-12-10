@@ -66,7 +66,7 @@ export async function render(){const n=raw.data.length,s0=Math.floor(n*$('ts').v
   for(let i=0;i<y.length;i++)y[i]=sc(y[i]*vg);
   bgStatus='';
   if($('wat').checked){try{const w=await bgData($('wsel').value,y.length,sr);let vs=0,ws=0;for(let i=0;i<y.length;i++){vs+=y[i]*y[i];ws+=w[i]*w[i]}
-      const gw=(+$('watmix').value/100)*.375*Math.max(Math.sqrt(vs/y.length),.01)/Math.max(Math.sqrt(ws/y.length),1e-6);let mp=0;
+      const gw=(+$('watmix').value/100)*(media($('wsel').value).vol||1)*.375*Math.max(Math.sqrt(vs/y.length),.01)/Math.max(Math.sqrt(ws/y.length),1e-6);let mp=0;
       for(let i=0;i<y.length;i++){y[i]+=w[i]*gw;mp=Math.max(mp,Math.abs(y[i]))}
       if(mp>.9){const k=.9/mp;for(let i=0;i<y.length;i++)y[i]*=k}
       bgStatus='OK'}catch(e){bgStatus='Failed: '+(e&&e.message||e)}}
