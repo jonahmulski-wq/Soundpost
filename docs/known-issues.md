@@ -1,10 +1,18 @@
 # Soundpost: Known Issues
 
-Last updated November 29, 2026. Bugs, things to confirm, and diagnosis notes. Log new problems under Open right away; move them to Resolved when fixed or closed. Ideas are in the Feature Guide; next steps and plans are in the project's To-Do and Plans.
+Last updated December 9, 2026. Bugs, things to confirm, and diagnosis notes. Log new problems under Open right away; move them to Resolved when fixed or closed. Ideas are in the Feature Guide; next steps and plans are in the project's To-Do and Plans.
 
 This repo is public: no personal names, emails or other personal details here.
 
 ## Open
+
+### Octave layer: fast trill-like waver (fix on test page, waiting for phone test)
+Dec 9, 2026, test video SP-SEAP (octave higher).
+
+- Heard: on some notes the added octave flutters quickly. Measured: its level swings 44-50% at 22 Hz on notes near 342 and 385 Hz; the original note only has gentle 5 Hz vibrato; a note near 288 Hz is clean.
+- Cause: `pitch()` in `src/effects.js` overlapped 90 ms slices without lining them up, so neighbouring slices fought about 22 times a second (also on steady computer tones, higher and lower).
+- Fix: 60 ms slices, each nudged up to 12 ms to line up with the one before. Container: 0% swing on steady tones; on the three test clips the added octave flutters about as much as the original recording. Takes longer: about 3 s for a 2 minute clip on the build computer, reused while only other settings change.
+- To confirm on the phone: waver gone (higher and lower), no new roughness, processing wait on long clips.
 
 ### Old trim handles stay on screen during a re-recording
 Nov 28, 2026, test page V7.6, Samsung phone, screenshots; diagnosis in progress, no test ID.

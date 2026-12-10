@@ -5,10 +5,20 @@ import {RP,XF,repPlan} from './repeat/repeat.js';
 import {$,AC,dB} from './util.js';
 
 const bgBuf={};export let bgStatus='';
-function pitch(d,r,sr){const W=Math.floor(sr*.09),H=W>>1,o=new Float32Array(d.length);
-  for(let s=-H;s<d.length;s+=H){for(let i=0;i<W;i++){const oi=s+i;if(oi<0||oi>=d.length)continue;
-    const p=s+i*r,i0=Math.floor(p);if(i0<0||i0+1>=d.length)continue;const f=p-i0;
-    const w=.5-.5*Math.cos(2*Math.PI*i/W);o[oi]+=w*(d[i0]*(1-f)+d[i0+1]*f)}}
+/* Octave layer: overlapping 60 ms slices, read at r times the speed. Each slice's start is nudged (up to 12 ms) to where it
+   lines up best with the slice before it; slices that don't line up cancel each other and make a fast trill. */
+function pitch(d,r,sr){const W=Math.floor(sr*.06)&~1,H=W>>1,D=Math.floor(sr*.012),N=d.length,o=new Float32Array(N),win=new Float32Array(W);
+  for(let i=0;i<W;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/W);
+  const at=p=>{if(p<0||p>=N-1)return 0;const i=p|0,f=p-i;return d[i]*(1-f)+d[i+1]*f};
+  let prev=null;  // where the last slice was read from
+  for(let s=-H;s<N;s+=H){let p=s;
+    if(prev!==null){const q=prev+H*r;  // the last slice carries on from here
+      const ref=new Float32Array(H);for(let i=0;i<H;i++)ref[i]=at(q+i*r);
+      const score=(l,step)=>{let c=0,e=1e-12;for(let i=0;i<H;i+=step){const x=at(s+l+i*r);c+=x*ref[i];e+=x*x}return c/Math.sqrt(e)};
+      let best=0,top=score(0,4);for(let l=-D;l<=D;l+=4){const v=score(l,4);if(v>top){top=v;best=l}}  // rough search, then fine
+      const mid=best;top=score(mid,1);for(let l=mid-3;l<=mid+3;l++){const v=score(l,1);if(v>top){top=v;best=l}}
+      p=s+best}
+    prev=p;for(let i=0;i<W;i++){const oi=s+i;if(oi>=0&&oi<N)o[oi]+=win[i]*at(p+i*r)}}
   return o}
 
 function ir(c,secs,sr){const n=Math.floor(secs*sr),b=c.createBuffer(1,n,sr),x=b.getChannelData(0);
@@ -22,9 +32,12 @@ async function bgData(k,N,sr){
   s.connect(g);g.connect(oc.destination);s.start();return(await oc.startRendering()).getChannelData(0)}
 /* Repeat is on and set to at least 1 repeat (0 repeats = play once, the free choice) */
 export const repOn=()=>$('rep').checked&&+$('reps').value>1;
+let oct={};  // last octave layer, reused while only other settings change
 export async function render(){const n=raw.data.length,s0=Math.floor(n*$('ts').value/1000),rp=repOn()?repPlan():{fix:'',ext:0,fade:0,gap:0};
   let d=raw.data.slice(s0,Math.min(n,Math.floor(n*$('te').value/1000)+Math.round(rp.ext*raw.sr))),off=s0;const sr=raw.sr;let s0s=0;for(let i=0;i<d.length;i++)s0s+=d[i]*d[i];const before=dB(Math.sqrt(s0s/Math.max(1,d.length)));
-  if($('octon').checked){const sh=pitch(d,$('oct').value==='up'?2:.5,sr),m=+$('octmix').value/100,y=new Float32Array(d.length);
+  if($('octon').checked){const r=$('oct').value==='up'?2:.5;
+    if(oct.src!==raw.data||oct.s0!==s0||oct.n!==d.length||oct.r!==r)oct={src:raw.data,s0,n:d.length,r,sh:pitch(d,r,sr)};
+    const sh=oct.sh,m=+$('octmix').value/100,y=new Float32Array(d.length);
     for(let i=0;i<d.length;i++)y[i]=d[i]*(1-.35*m)+sh[i]*m;d=y}
   RP.plan=null;
   if(repOn()){const n=+$('reps').value,X=Math.min(Math.floor(sr*XF),Math.floor(d.length/4)),G=Math.round(rp.gap*sr),L=G?d.length+G:d.length-X,c=d.slice(),y=new Float32Array(L*(n-1)+c.length);
