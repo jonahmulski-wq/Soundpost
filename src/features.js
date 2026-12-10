@@ -16,7 +16,7 @@ export const FEATURES={  // the order here is the order of the upgrade box's lis
   repeats:     {tier:'subscriber',name:'Repeating the clip',list:'reps',keep:['1'],pitch:'repeats'},  // '1' = 0 repeats (plays once)
   moreSounds:  {tier:'subscriber',name:'More background sounds',pitch:'more sounds'},   // which ones: tier in catalog.js
   reverbStyles:{tier:'subscriber',name:'More reverb styles',list:'room',keep:['2'],pitch:'reverb styles'},  // '2' = Hall
-  octaveDown:  {tier:'subscriber',name:'One octave lower',list:'oct',keep:['up'],pitch:'octave lower'},
+  octaveDown:  {tier:'subscriber',name:'One octave lower and Both octaves',list:'oct',keep:['up'],pitch:'more octave choices'},
   allMotion:   {tier:'subscriber',name:'All zoom and pan options',list:'vmotion',keep:['zin','still'],pitch:'zoom and pan options'},
   morePictures:{tier:'subscriber',name:'More pictures',pitch:'more pictures'},         // which ones: tier in catalog.js (all free today)
   ownPhoto:    {tier:'subscriber',name:'Uploading your own photos',on:['pimg'],pitch:'your own photos'},

@@ -22,7 +22,7 @@ export function snapAudio(st){const ts=+$('ts').value,te=+$('te').value,du=raw.d
     'Tame Amount':ch('comp')?v('camt'):'Off','Volume dB':ch('volon')?v('vol'):'Off',
     'Echo':yn(ch('echo')),'Echo Delay':ch('echo')?v('edelay'):'','Echo Repeats':ch('echo')?v('efb'):'','Echo Amount':ch('echo')?v('emix'):'',
     'Reverb':yn(ch('rev')),'Reverb Type':ch('rev')?tx('room'):'','Reverb Amount':ch('rev')?v('revmix'):'',
-    'Repeat':yn(ch('rep')),'Repeat Times':ch('rep')?v('reps'):'','Repeat Crossfade ms':ch('rep')?XF*1000:'',...repLog(),'Octave':yn(ch('octon')),'Octave Dir':ch('octon')?($('oct').value==='up'?'Higher':'Lower'):'','Octave Amount':ch('octon')?v('octmix'):'',
+    'Repeat':yn(ch('rep')),'Repeat Times':ch('rep')?v('reps'):'','Repeat Crossfade ms':ch('rep')?XF*1000:'',...repLog(),'Octave':yn(ch('octon')),'Octave Dir':ch('octon')?({up:'Higher',down:'Lower',both:'Both'})[$('oct').value]:'','Octave Amount':ch('octon')?v('octmix'):'',
     'Water':yn(ch('wat')),'Water Sound':ch('wat')?tx('wsel'):'','Water Volume':ch('wat')?v('watmix'):'','Water Load':ch('wat')?bgStatus:''}}
 function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0'),o=-d.getTimezoneOffset()/60;
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' (UTC'+(o>=0?'+':'')+o+')'}

@@ -35,10 +35,10 @@ export const repOn=()=>$('rep').checked&&+$('reps').value>1;
 let oct={};  // last octave layer, reused while only other settings change
 export async function render(){const n=raw.data.length,s0=Math.floor(n*$('ts').value/1000),rp=repOn()?repPlan():{fix:'',ext:0,fade:0,gap:0};
   let d=raw.data.slice(s0,Math.min(n,Math.floor(n*$('te').value/1000)+Math.round(rp.ext*raw.sr))),off=s0;const sr=raw.sr;let s0s=0;for(let i=0;i<d.length;i++)s0s+=d[i]*d[i];const before=dB(Math.sqrt(s0s/Math.max(1,d.length)));
-  if($('octon').checked){const r=$('oct').value==='up'?2:.5;
-    if(oct.src!==raw.data||oct.s0!==s0||oct.n!==d.length||oct.r!==r)oct={src:raw.data,s0,n:d.length,r,sh:pitch(d,r,sr)};
-    const sh=oct.sh,m=+$('octmix').value/100,y=new Float32Array(d.length);
-    for(let i=0;i<d.length;i++)y[i]=d[i]*(1-.35*m)+sh[i]*m;d=y}
+  if($('octon').checked){const v=$('oct').value,rr=v==='both'?[2,.5]:[v==='up'?2:.5];  // BOTH-OCTAVES: 'both' adds the two layers, each at .7 so together they are about as loud as one
+    if(oct.src!==raw.data||oct.s0!==s0||oct.n!==d.length||oct.v!==v)oct={src:raw.data,s0,n:d.length,v,sh:rr.map(r=>pitch(d,r,sr))};
+    const m=+$('octmix').value/100,g=rr.length>1?.7*m:m,y=new Float32Array(d.length);
+    for(let i=0;i<d.length;i++){let a=0;for(const sh of oct.sh)a+=sh[i];y[i]=d[i]*(1-.35*m)+a*g}d=y}
   RP.plan=null;
   if(repOn()){const n=+$('reps').value,X=Math.min(Math.floor(sr*XF),Math.floor(d.length/4)),G=Math.round(rp.gap*sr),L=G?d.length+G:d.length-X,c=d.slice(),y=new Float32Array(L*(n-1)+c.length);
     for(let i=0;i<X;i++){const g=Math.sin(Math.PI/2*i/X);c[i]*=g;c[c.length-1-i]*=g}
