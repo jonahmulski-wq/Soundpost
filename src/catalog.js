@@ -5,13 +5,13 @@
 export const ASSET_BASE='';
 export const MEDIA=[
   {id:'brook',type:'sound',name:'Flowing Brook',file:'sounds/water.mp3',tier:'free'},  // from a WhatsApp recording; swap in the original if sent
-  {id:'mbirds',type:'sound',name:'Morning Birds',file:'sounds/morning-birds.mp3',tier:'subscriber'},  // first 2 minutes of the original
-  {id:'jrain',type:'sound',name:'Jungle Rain and Birds',file:'sounds/jungle-rain-birds.mp3',tier:'subscriber'},
-  {id:'bsong',type:'sound',name:'Bird Song',file:'sounds/bird-song.mp3',tier:'subscriber'},
-  {id:'jstorm',type:'sound',name:'Calm Jungle Thunderstorm',file:'sounds/jungle-thunderstorm.mp3',tier:'subscriber'},
-  {id:'storm',type:'sound',name:'Thunderstorm and Rain',file:'sounds/thunderstorm-rain.mp3',tier:'subscriber'},
   {id:'chime',type:'sound',name:'Wind Chime and Creek',file:'sounds/wind-chime-creek.mp3',tier:'subscriber'},
   {id:'fount',type:'sound',name:'Fountain Rain',file:'sounds/fountain-rain.mp3',tier:'subscriber'},
+  {id:'mbirds',type:'sound',name:'Morning Birds',file:'sounds/morning-birds.mp3',tier:'subscriber'},  // first 2 minutes of the original
+  {id:'bsong',type:'sound',name:'Bird Song',file:'sounds/bird-song.mp3',tier:'subscriber'},
+  {id:'jrain',type:'sound',name:'Jungle Rain and Birds',file:'sounds/jungle-rain-birds.mp3',tier:'subscriber'},
+  {id:'jstorm',type:'sound',name:'Calm Jungle Thunderstorm',file:'sounds/jungle-thunderstorm.mp3',tier:'subscriber'},
+  {id:'storm',type:'sound',name:'Thunderstorm and Rain',file:'sounds/thunderstorm-rain.mp3',tier:'subscriber'},
   {id:'arch',type:'picture',name:'Window Arch',file:'pictures/p1.jpg',fx:.5,fy:.5,tier:'free'},
   {id:'rays',type:'picture',name:'Desert Rays',file:'pictures/p2.jpg',fx:.5,fy:.6,tier:'free'},
   {id:'cliffs',type:'picture',name:'Autumn Cliffs',file:'pictures/p3.jpg',fx:.5,fy:.48,tier:'free'},
